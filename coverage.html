@@ -1,0 +1,1983 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>day01: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/kprav33n/aoc23/day01/solution.go (100.0%)</option>
+				
+				<option value="file1">github.com/kprav33n/aoc23/day02/solution.go (100.0%)</option>
+				
+				<option value="file2">github.com/kprav33n/aoc23/day03/solution.go (96.8%)</option>
+				
+				<option value="file3">github.com/kprav33n/aoc23/day04/solution.go (100.0%)</option>
+				
+				<option value="file4">github.com/kprav33n/aoc23/day05/solution.go (100.0%)</option>
+				
+				<option value="file5">github.com/kprav33n/aoc23/day06/solution.go (100.0%)</option>
+				
+				<option value="file6">github.com/kprav33n/aoc23/day07/solution.go (86.6%)</option>
+				
+				<option value="file7">github.com/kprav33n/aoc23/day08/solution.go (100.0%)</option>
+				
+				<option value="file8">github.com/kprav33n/aoc23/day09/solution.go (100.0%)</option>
+				
+				<option value="file9">github.com/kprav33n/aoc23/day10/solution.go (98.6%)</option>
+				
+				<option value="file10">github.com/kprav33n/aoc23/day11/solution.go (100.0%)</option>
+				
+				<option value="file11">github.com/kprav33n/aoc23/day12/solution.go (100.0%)</option>
+				
+				<option value="file12">github.com/kprav33n/aoc23/day13/solution.go (97.6%)</option>
+				
+				<option value="file13">github.com/kprav33n/aoc23/day14/solution.go (84.6%)</option>
+				
+				<option value="file14">github.com/kprav33n/aoc23/day15/solution.go (100.0%)</option>
+				
+				<option value="file15">github.com/kprav33n/aoc23/day16/solution.go (100.0%)</option>
+				
+				<option value="file16">github.com/kprav33n/aoc23/geometry/point.go (100.0%)</option>
+				
+				<option value="file17">github.com/kprav33n/aoc23/io/io.go (90.9%)</option>
+				
+				<option value="file18">github.com/kprav33n/aoc23/strconv/strconv.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package day01
+
+import (
+        "math"
+        "strings"
+)
+
+// CalibrationValue returns the calibration value for the given input.
+func CalibrationValue(input string) int <span class="cov8" title="1">{
+        runes := []rune(input)
+        first := strings.IndexAny(input, "0123456789")
+        last := strings.LastIndexAny(input, "0123456789")
+        return int((runes[first]-'0')*10 + runes[last] - '0')
+}</span>
+
+// SumOfCalibrationValues returns the sum of calibration values for the given inputs.
+func SumOfCalibrationValues(inputs []string) int <span class="cov8" title="1">{
+        sum := 0
+        for _, input := range inputs </span><span class="cov8" title="1">{
+                sum += CalibrationValue(input)
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+var tokens = []string{"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
+
+// AdjustedCalibrationValue returns the adjusted calibration value for the given input.
+func AdjustedCalibrationValue(input string) int <span class="cov8" title="1">{
+        runes := []rune(input)
+        first := strings.IndexAny(input, "0123456789")
+        last := strings.LastIndexAny(input, "0123456789")
+
+        firstTokenIndex, lastTokenIndex := math.MaxInt, math.MinInt
+        firstValue, lastValue := 0, 0
+        for value, token := range tokens </span><span class="cov8" title="1">{
+                i := strings.Index(input, token)
+                if i != -1 &amp;&amp; i &lt; firstTokenIndex </span><span class="cov8" title="1">{
+                        firstTokenIndex = i
+                        firstValue = value
+                }</span>
+
+                <span class="cov8" title="1">j := strings.LastIndex(input, token)
+                if j != -1 &amp;&amp; j &gt; lastTokenIndex </span><span class="cov8" title="1">{
+                        lastTokenIndex = j
+                        lastValue = value
+                }</span>
+        }
+
+        <span class="cov8" title="1">if first != -1 &amp;&amp; firstTokenIndex &gt; first </span><span class="cov8" title="1">{
+                firstValue = int(runes[first] - '0')
+        }</span>
+
+        <span class="cov8" title="1">if last != -1 &amp;&amp; lastTokenIndex &lt; last </span><span class="cov8" title="1">{
+                lastValue = int(runes[last] - '0')
+        }</span>
+
+        <span class="cov8" title="1">return firstValue*10 + lastValue</span>
+}
+
+// SumOfAdjustedCalibrationValues returns the sum of adjusted calibration values for the given inputs.
+func SumOfAdjustedCalibrationValues(inputs []string) int <span class="cov8" title="1">{
+        sum := 0
+        for _, input := range inputs </span><span class="cov8" title="1">{
+                sum += AdjustedCalibrationValue(input)
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package day02
+
+import (
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// Combination represents a combination of red, green and blue cubes.
+type Combination struct {
+        Red   int
+        Blue  int
+        Green int
+}
+
+// NewCombination parses a string like "3 blue, 4 red" and returns a Combination.
+func NewCombination(input string) Combination <span class="cov8" title="1">{
+        result := Combination{}
+        token := strings.Split(input, ", ")
+        for _, t := range token </span><span class="cov8" title="1">{
+                parts := strings.Split(t, " ")
+                value := strconv.MustAtoi(parts[0])
+                switch parts[1] </span>{
+                case "red":<span class="cov8" title="1">
+                        result.Red = value</span>
+                case "green":<span class="cov8" title="1">
+                        result.Green = value</span>
+                case "blue":<span class="cov8" title="1">
+                        result.Blue = value</span>
+                }
+        }
+        <span class="cov8" title="1">return result</span>
+}
+
+// IsPossibleCombination returns true if the combination is allowed.
+func IsPossibleCombination(combination Combination, constraint Combination) bool <span class="cov8" title="1">{
+        return combination.Red &lt;= constraint.Red &amp;&amp;
+                combination.Green &lt;= constraint.Green &amp;&amp;
+                combination.Blue &lt;= constraint.Blue
+}</span>
+
+// ParseGame parses the game input and returns game ID and slice of combinations.
+func ParseGame(input string) (int, []Combination) <span class="cov8" title="1">{
+        tokens := strings.Split(input, ": ")
+
+        gameID := strconv.MustAtoi(tokens[0][5:])
+        var combinations []Combination
+        for _, c := range strings.Split(tokens[1], "; ") </span><span class="cov8" title="1">{
+                combinations = append(combinations, NewCombination(c))
+        }</span>
+        <span class="cov8" title="1">return gameID, combinations</span>
+}
+
+// SumOfPossibleGameIDs returns the sum of all possible game IDs.
+func SumOfPossibleGameIDs(input []string, constraint Combination) int <span class="cov8" title="1">{
+        var sum int
+        for _, line := range input </span><span class="cov8" title="1">{
+                gameID, combinations := ParseGame(line)
+                possible := true
+                for _, c := range combinations </span><span class="cov8" title="1">{
+                        if !IsPossibleCombination(c, constraint) </span><span class="cov8" title="1">{
+                                possible = false
+                                break</span>
+                        }
+                }
+                <span class="cov8" title="1">if possible </span><span class="cov8" title="1">{
+                        sum += gameID
+                }</span>
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+
+// SmallestConstraint returns the smallest constraint for a given slice of
+// combinations to be possible.
+func SmallestConstraint(combinations []Combination) Combination <span class="cov8" title="1">{
+        var result Combination
+        for _, c := range combinations </span><span class="cov8" title="1">{
+                if c.Red &gt; result.Red </span><span class="cov8" title="1">{
+                        result.Red = c.Red
+                }</span>
+                <span class="cov8" title="1">if c.Green &gt; result.Green </span><span class="cov8" title="1">{
+                        result.Green = c.Green
+                }</span>
+                <span class="cov8" title="1">if c.Blue &gt; result.Blue </span><span class="cov8" title="1">{
+                        result.Blue = c.Blue
+                }</span>
+        }
+        <span class="cov8" title="1">return result</span>
+}
+
+// PowerOfCombination returns the power of a combination.
+func PowerOfCombination(combination Combination) int <span class="cov8" title="1">{
+        return combination.Red * combination.Green * combination.Blue
+}</span>
+
+// SumOfPowers returns the sum of power of sets of constraints required to
+// satisfy each game.
+func SumOfPowers(input []string) int <span class="cov8" title="1">{
+        var sum int
+        for _, line := range input </span><span class="cov8" title="1">{
+                _, combinations := ParseGame(line)
+                sum += PowerOfCombination(SmallestConstraint(combinations))
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package day03
+
+import (
+        "unicode"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// NumberLocation represents the location of a number in the schematic.
+type NumberLocation struct {
+        Row         int
+        StartColumn int
+        EndColumn   int
+}
+
+// Location represents a location in the schematic.
+type Location struct {
+        Row    int
+        Column int
+}
+
+// NumberLocations returns the location of numbers in the schematic.
+func NumberLocations(schematic [][]rune) []NumberLocation <span class="cov8" title="1">{
+        var locations []NumberLocation
+        startCol, endCol := -1, -1
+        for row, line := range schematic </span><span class="cov8" title="1">{
+                if startCol != -1 </span><span class="cov0" title="0">{
+                        locations = append(locations, NumberLocation{Row: row - 1, StartColumn: startCol, EndColumn: endCol})
+                        startCol, endCol = -1, -1
+                }</span>
+                <span class="cov8" title="1">for column, char := range line </span><span class="cov8" title="1">{
+                        if char &gt;= '0' &amp;&amp; char &lt;= '9' </span><span class="cov8" title="1">{
+                                if startCol == -1 </span><span class="cov8" title="1">{
+                                        startCol = column
+                                }</span>
+                                <span class="cov8" title="1">endCol = column</span>
+                        } else<span class="cov8" title="1"> {
+                                if startCol != -1 </span><span class="cov8" title="1">{
+                                        locations = append(locations, NumberLocation{Row: row, StartColumn: startCol, EndColumn: endCol})
+                                        startCol, endCol = -1, -1
+                                }</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">return locations</span>
+}
+
+// IsPartNumber returns true if the given number is a part number.
+func IsPartNumber(schematic [][]rune, location NumberLocation) bool <span class="cov8" title="1">{
+        numRows := len(schematic)
+        numCols := len(schematic[0])
+        isAdjacentToSymbol := func(row, col int) bool </span><span class="cov8" title="1">{
+                if row &lt; 0 || row &gt;= numRows || col &lt; 0 || col &gt;= numCols </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+                <span class="cov8" title="1">r := schematic[row][col]
+                return !unicode.IsNumber(r) &amp;&amp; r != '.'</span>
+        }
+        <span class="cov8" title="1">for col := location.StartColumn; col &lt;= location.EndColumn; col++ </span><span class="cov8" title="1">{
+                if isAdjacentToSymbol(location.Row-1, col-1) ||
+                        isAdjacentToSymbol(location.Row-1, col) ||
+                        isAdjacentToSymbol(location.Row-1, col+1) ||
+                        isAdjacentToSymbol(location.Row, col-1) ||
+                        isAdjacentToSymbol(location.Row, col+1) ||
+                        isAdjacentToSymbol(location.Row+1, col-1) ||
+                        isAdjacentToSymbol(location.Row+1, col) ||
+                        isAdjacentToSymbol(location.Row+1, col+1) </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// ExtractNumber returns the number at the given location.
+func ExtractNumber(schematic [][]rune, location NumberLocation) int <span class="cov8" title="1">{
+        s := string(schematic[location.Row][location.StartColumn : location.EndColumn+1])
+        return strconv.MustAtoi(s)
+}</span>
+
+// SumOfPartNumbers returns the sum of all part numbers in the schematic.
+func SumOfPartNumbers(schematic [][]rune) int <span class="cov8" title="1">{
+        locations := NumberLocations(schematic)
+        sum := 0
+        for _, location := range locations </span><span class="cov8" title="1">{
+                if IsPartNumber(schematic, location) </span><span class="cov8" title="1">{
+                        sum += ExtractNumber(schematic, location)
+                }</span>
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+
+// GearLocations returns the location of gears in the schematic.
+func GearLocations(schematic [][]rune) []Location <span class="cov8" title="1">{
+        var locations []Location
+        for row, line := range schematic </span><span class="cov8" title="1">{
+                for column, char := range line </span><span class="cov8" title="1">{
+                        if char == '*' </span><span class="cov8" title="1">{
+                                locations = append(locations, Location{Row: row, Column: column})
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return locations</span>
+}
+
+// IsAdjacent returns if the gear location is adjacent to the number location.
+func IsAdjacent(schematic [][]rune, gear Location, number NumberLocation) bool <span class="cov8" title="1">{
+        numRows := len(schematic)
+        numCols := len(schematic[0])
+        isAdjacentToGear := func(row, col int) bool </span><span class="cov8" title="1">{
+                if row &lt; 0 || row &gt;= numRows || col &lt; 0 || col &gt;= numCols </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+                <span class="cov8" title="1">return row == gear.Row &amp;&amp; col == gear.Column</span>
+        }
+        <span class="cov8" title="1">for col := number.StartColumn; col &lt;= number.EndColumn; col++ </span><span class="cov8" title="1">{
+                if isAdjacentToGear(number.Row-1, col-1) ||
+                        isAdjacentToGear(number.Row-1, col) ||
+                        isAdjacentToGear(number.Row-1, col+1) ||
+                        isAdjacentToGear(number.Row, col-1) ||
+                        isAdjacentToGear(number.Row, col+1) ||
+                        isAdjacentToGear(number.Row+1, col-1) ||
+                        isAdjacentToGear(number.Row+1, col) ||
+                        isAdjacentToGear(number.Row+1, col+1) </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+// SumOfGearRatios returns the sum of all gear ratios in the schematic.
+func SumOfGearRatios(schematic [][]rune) int <span class="cov8" title="1">{
+        gearLocations := GearLocations(schematic)
+        numberLocations := NumberLocations(schematic)
+        sum := 0
+        for _, g := range gearLocations </span><span class="cov8" title="1">{
+                numAdjacent := 0
+                gearRatio := 1
+                for _, n := range numberLocations </span><span class="cov8" title="1">{
+                        if IsAdjacent(schematic, g, n) </span><span class="cov8" title="1">{
+                                numAdjacent++
+                                gearRatio *= ExtractNumber(schematic, n)
+                        }</span>
+                }
+                <span class="cov8" title="1">if numAdjacent == 2 </span><span class="cov8" title="1">{
+                        sum += gearRatio
+                }</span>
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package day04
+
+import (
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// Card represents a scratchcard.
+type Card struct {
+        WinningNumbers map[int]struct{}
+        Numbers        []int
+}
+
+// NewCard creates a new card from the given input.
+func NewCard(input string) *Card <span class="cov8" title="1">{
+        card := &amp;Card{
+                WinningNumbers: make(map[int]struct{}),
+                Numbers:        []int{},
+        }
+        parts := strings.Split(input, ": ")
+        parts = strings.Split(parts[1], " | ")
+        winningNumbers := strings.Fields(parts[0])
+        numbers := strings.Fields(parts[1])
+        for _, number := range winningNumbers </span><span class="cov8" title="1">{
+                card.WinningNumbers[strconv.MustAtoi(number)] = struct{}{}
+        }</span>
+        <span class="cov8" title="1">for _, number := range numbers </span><span class="cov8" title="1">{
+                card.Numbers = append(card.Numbers, strconv.MustAtoi(number))
+        }</span>
+        <span class="cov8" title="1">return card</span>
+}
+
+// Points returns the winning points for the given card.
+func (c *Card) Points() int <span class="cov8" title="1">{
+        points := 0
+        for _, number := range c.Numbers </span><span class="cov8" title="1">{
+                if _, ok := c.WinningNumbers[number]; ok </span><span class="cov8" title="1">{
+                        if points == 0 </span><span class="cov8" title="1">{
+                                points = 1
+                        }</span> else<span class="cov8" title="1"> {
+                                points *= 2
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return points</span>
+}
+
+// NumWins returns the number of wins for the given card.
+func (c *Card) NumWins() int <span class="cov8" title="1">{
+        numWins := 0
+        for _, number := range c.Numbers </span><span class="cov8" title="1">{
+                if _, ok := c.WinningNumbers[number]; ok </span><span class="cov8" title="1">{
+                        numWins++
+                }</span>
+        }
+        <span class="cov8" title="1">return numWins</span>
+}
+
+// TotalPoints returns the total points for the given list of cards.
+func TotalPoints(input []string) int <span class="cov8" title="1">{
+        points := 0
+        for _, line := range input </span><span class="cov8" title="1">{
+                card := NewCard(line)
+                points += card.Points()
+        }</span>
+        <span class="cov8" title="1">return points</span>
+}
+
+// TotalCards returns the total number of cards resulted.
+func TotalCards(input []string) int <span class="cov8" title="1">{
+        cards := []*Card{}
+        for _, line := range input </span><span class="cov8" title="1">{
+                cards = append(cards, NewCard(line))
+        }</span>
+        <span class="cov8" title="1">numInstances := make([]int, len(cards))
+        for i := 0; i &lt; len(cards); i++ </span><span class="cov8" title="1">{
+                numInstances[i] = 1
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; len(cards); i++ </span><span class="cov8" title="1">{
+                numWins := cards[i].NumWins()
+                for j := 1; j &lt;= numWins; j++ </span><span class="cov8" title="1">{
+                        numInstances[i+j] += numInstances[i]
+                }</span>
+        }
+        <span class="cov8" title="1">totalCards := 0
+        for i := 0; i &lt; len(cards); i++ </span><span class="cov8" title="1">{
+                totalCards += numInstances[i]
+        }</span>
+        <span class="cov8" title="1">return totalCards</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package day05
+
+import (
+        "math"
+        "slices"
+        "strings"
+        "sync"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// MapEntry represents a map entry.
+type MapEntry struct {
+        SourceStart      int
+        DestinationStart int
+        Length           int
+}
+
+// Map represents a source to destination map.
+type Map struct {
+        Entries []MapEntry
+}
+
+// NewMap creates a new map from the given input.
+func NewMap(input []string) *Map <span class="cov8" title="1">{
+        entries := []MapEntry{}
+        for _, line := range input </span><span class="cov8" title="1">{
+                tokens := strings.Fields(line)
+                entry := MapEntry{
+                        SourceStart:      strconv.MustAtoi(tokens[1]),
+                        DestinationStart: strconv.MustAtoi(tokens[0]),
+                        Length:           strconv.MustAtoi(tokens[2]),
+                }
+                entries = append(entries, entry)
+        }</span>
+        <span class="cov8" title="1">m := &amp;Map{Entries: entries}
+        m.SortEntries()
+        return m</span>
+}
+
+// SortEntries sorts the map entries by source start.
+func (m *Map) SortEntries() <span class="cov8" title="1">{
+        slices.SortFunc(m.Entries, func(x, y MapEntry) int </span><span class="cov8" title="1">{
+                return x.SourceStart - y.SourceStart
+        }</span>)
+}
+
+// Destination returns the destination for the given source.
+func (m *Map) Destination(source int) int <span class="cov8" title="1">{
+        for _, entry := range m.Entries </span><span class="cov8" title="1">{
+                if source &gt;= entry.SourceStart &amp;&amp; source &lt; entry.SourceStart+entry.Length </span><span class="cov8" title="1">{
+                        return entry.DestinationStart + (source - entry.SourceStart)
+                }</span>
+        }
+        <span class="cov8" title="1">return source</span>
+}
+
+// LowestLocation returns the lowest location number for the initial seed numbers.
+func LowestLocation(input []string) int <span class="cov8" title="1">{
+        separators := []int{}
+        for i, line := range input </span><span class="cov8" title="1">{
+                if line == "" </span><span class="cov8" title="1">{
+                        separators = append(separators, i)
+                }</span>
+        }
+
+        <span class="cov8" title="1">maps := []*Map{
+                NewMap(input[separators[0]+2 : separators[1]]),
+                NewMap(input[separators[1]+2 : separators[2]]),
+                NewMap(input[separators[2]+2 : separators[3]]),
+                NewMap(input[separators[3]+2 : separators[4]]),
+                NewMap(input[separators[4]+2 : separators[5]]),
+                NewMap(input[separators[5]+2 : separators[6]]),
+                NewMap(input[separators[6]+2:]),
+        }
+
+        tokens := strings.Split(input[0], ": ")
+        fields := strings.Fields(tokens[1])
+        seedNumbers := []int{}
+        for _, field := range fields </span><span class="cov8" title="1">{
+                seedNumbers = append(seedNumbers, strconv.MustAtoi(field))
+        }</span>
+
+        <span class="cov8" title="1">result := math.MaxInt
+        for _, seedNumber := range seedNumbers </span><span class="cov8" title="1">{
+                source, destination := seedNumber, math.MaxInt
+                for _, m := range maps </span><span class="cov8" title="1">{
+                        destination = m.Destination(source)
+                        source = destination
+                }</span>
+                <span class="cov8" title="1">if destination &lt; result </span><span class="cov8" title="1">{
+                        result = destination
+                }</span>
+        }
+
+        <span class="cov8" title="1">return result</span>
+}
+
+// LowestLocationForRange returns the lowest location number for the initial seed numbers ranges.
+func LowestLocationForRange(input []string) int <span class="cov8" title="1">{
+        separators := []int{}
+        for i, line := range input </span><span class="cov8" title="1">{
+                if line == "" </span><span class="cov8" title="1">{
+                        separators = append(separators, i)
+                }</span>
+        }
+
+        <span class="cov8" title="1">maps := []*Map{
+                NewMap(input[separators[0]+2 : separators[1]]),
+                NewMap(input[separators[1]+2 : separators[2]]),
+                NewMap(input[separators[2]+2 : separators[3]]),
+                NewMap(input[separators[3]+2 : separators[4]]),
+                NewMap(input[separators[4]+2 : separators[5]]),
+                NewMap(input[separators[5]+2 : separators[6]]),
+                NewMap(input[separators[6]+2:]),
+        }
+
+        var wg sync.WaitGroup
+        lowestLocation := func(start, length int, resultCh chan int) </span><span class="cov8" title="1">{
+                defer wg.Done()
+                result := math.MaxInt
+                for j := start; j &lt; start+length; j++ </span><span class="cov8" title="1">{
+                        source, destination := j, math.MaxInt
+                        for _, m := range maps </span><span class="cov8" title="1">{
+                                destination = m.Destination(source)
+                                source = destination
+                        }</span>
+                        <span class="cov8" title="1">if destination &lt; result </span><span class="cov8" title="1">{
+                                result = destination
+                        }</span>
+                }
+                <span class="cov8" title="1">resultCh &lt;- result</span>
+        }
+
+        <span class="cov8" title="1">tokens := strings.Split(input[0], ": ")
+        fields := strings.Fields(tokens[1])
+        resultCh := make(chan int, len(fields)/2)
+        wg.Add(len(fields) / 2)
+        for i := 0; i &lt; len(fields); i += 2 </span><span class="cov8" title="1">{
+                start := strconv.MustAtoi(fields[i])
+                length := strconv.MustAtoi(fields[i+1])
+                go lowestLocation(start, length, resultCh)
+        }</span>
+        <span class="cov8" title="1">wg.Wait()
+        close(resultCh)
+
+        result := math.MaxInt
+        for r := range resultCh </span><span class="cov8" title="1">{
+                if r &lt; result </span><span class="cov8" title="1">{
+                        result = r
+                }</span>
+        }
+        <span class="cov8" title="1">return result</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package day06
+
+import (
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// distanceTravelled returns the distance travelled in the given time when the
+// button is pressed for the given time.
+func distanceTravelled(time, button int) int <span class="cov8" title="1">{
+        return (time - button) * button
+}</span>
+
+// ProductOfNumberOfWays returns the product of the number of ways to win the races.
+func ProductOfNumberOfWays(input []string) int <span class="cov8" title="1">{
+        tokens := strings.Split(input[0], ":")
+        fields := strings.Fields(tokens[1])
+        times := make([]int, len(fields))
+        for i, field := range fields </span><span class="cov8" title="1">{
+                times[i] = strconv.MustAtoi(field)
+        }</span>
+
+        <span class="cov8" title="1">tokens = strings.Split(input[1], ":")
+        fields = strings.Fields(tokens[1])
+        distances := make([]int, len(fields))
+        for i, field := range fields </span><span class="cov8" title="1">{
+                distances[i] = strconv.MustAtoi(field)
+        }</span>
+
+        <span class="cov8" title="1">result := 1
+        for i := 0; i &lt; len(times); i++ </span><span class="cov8" title="1">{
+                numWays := 0
+                for j := 0; j &lt;= times[i]; j++ </span><span class="cov8" title="1">{
+                        if distanceTravelled(times[i], j) &gt; distances[i] </span><span class="cov8" title="1">{
+                                numWays++
+                        }</span>
+                }
+                <span class="cov8" title="1">result *= numWays</span>
+        }
+
+        <span class="cov8" title="1">return result</span>
+}
+
+// NumberOfWays returns the product of the number of ways to win the races.
+func NumberOfWays(input []string) int <span class="cov8" title="1">{
+        tokens := strings.Split(input[0], ":")
+        fields := strings.Fields(tokens[1])
+        time := strconv.MustAtoi(strings.Join(fields, ""))
+
+        tokens = strings.Split(input[1], ":")
+        fields = strings.Fields(tokens[1])
+        distance := strconv.MustAtoi(strings.Join(fields, ""))
+
+        numWays := 0
+        for j := 0; j &lt;= time; j++ </span><span class="cov8" title="1">{
+                if distanceTravelled(time, j) &gt; distance </span><span class="cov8" title="1">{
+                        numWays++
+                }</span>
+        }
+
+        <span class="cov8" title="1">return numWays</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package day07
+
+import (
+        "slices"
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+var cardStrengths = map[rune]int{
+        'A': 14,
+        'K': 13,
+        'Q': 12,
+        'J': 11,
+        'T': 10,
+        '9': 9,
+        '8': 8,
+        '7': 7,
+        '6': 6,
+        '5': 5,
+        '4': 4,
+        '3': 3,
+        '2': 2,
+}
+
+var cardStrengthsWithJoker = map[rune]int{
+        'A': 14,
+        'K': 13,
+        'Q': 12,
+        'J': 1,
+        'T': 10,
+        '9': 9,
+        '8': 8,
+        '7': 7,
+        '6': 6,
+        '5': 5,
+        '4': 4,
+        '3': 3,
+        '2': 2,
+}
+
+// Hand represents a hand of cards.
+type Hand struct {
+        Cards     []rune
+        CardCount map[rune]int
+        Bet       int
+}
+
+// NewHand returns a new hand from the given cards.
+func NewHand(cards []rune, bet int) *Hand <span class="cov8" title="1">{
+        cardCount := map[rune]int{}
+        for _, card := range cards </span><span class="cov8" title="1">{
+                cardCount[card]++
+        }</span>
+        <span class="cov8" title="1">return &amp;Hand{
+                Cards:     cards,
+                CardCount: cardCount,
+                Bet:       bet,
+        }</span>
+}
+
+// Strength returns the strength of the hand.
+func (h *Hand) Strength() int <span class="cov8" title="1">{
+        counts := []int{}
+        for _, count := range h.CardCount </span><span class="cov8" title="1">{
+                counts = append(counts, count)
+        }</span>
+        <span class="cov8" title="1">slices.Sort(counts)
+        slices.Reverse(counts)
+        if counts[0] == 5 </span><span class="cov0" title="0">{
+                return 7
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 4 </span><span class="cov0" title="0">{
+                return 6
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 3 &amp;&amp; counts[1] == 2 </span><span class="cov0" title="0">{
+                return 5
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 3 </span><span class="cov8" title="1">{
+                return 4
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 2 &amp;&amp; counts[1] == 2 </span><span class="cov8" title="1">{
+                return 3
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 2 </span><span class="cov8" title="1">{
+                return 2
+        }</span>
+        <span class="cov0" title="0">return 1</span>
+}
+
+// StrengthWithJoker returns the strength of the hand taking advantage of joker.
+func (h *Hand) StrengthWithJoker() int <span class="cov8" title="1">{
+        counts := []int{}
+        for card, count := range h.CardCount </span><span class="cov8" title="1">{
+                if card == 'J' </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">counts = append(counts, count)</span>
+        }
+        <span class="cov8" title="1">slices.Sort(counts)
+        slices.Reverse(counts)
+        if h.CardCount['J'] == 5 || counts[0]+h.CardCount['J'] == 5 </span><span class="cov0" title="0">{
+                return 7
+        }</span>
+        <span class="cov8" title="1">if counts[0]+h.CardCount['J'] == 4 </span><span class="cov8" title="1">{
+                return 6
+        }</span>
+        <span class="cov8" title="1">if counts[0]+h.CardCount['J'] == 3 &amp;&amp; counts[1] == 2 </span><span class="cov0" title="0">{
+                return 5
+        }</span>
+        <span class="cov8" title="1">if counts[0]+h.CardCount['J'] == 3 </span><span class="cov0" title="0">{
+                return 4
+        }</span>
+        <span class="cov8" title="1">if counts[0] == 2 &amp;&amp; counts[1] == 2 </span><span class="cov8" title="1">{
+                return 3
+        }</span>
+        <span class="cov8" title="1">if counts[0]+h.CardCount['J'] == 2 </span><span class="cov8" title="1">{
+                return 2
+        }</span>
+        <span class="cov0" title="0">return 1</span>
+}
+
+// CompareWithStrength returns the result of comparing the given hands.
+func CompareWithStrength(a, b *Hand, strength func(*Hand) int, cardStrengths map[rune]int) int <span class="cov8" title="1">{
+        x, y := strength(a), strength(b)
+        if x &gt; y </span><span class="cov8" title="1">{
+                return 1
+        }</span>
+        <span class="cov8" title="1">if x &lt; y </span><span class="cov8" title="1">{
+                return -1
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; len(a.Cards); i++ </span><span class="cov8" title="1">{
+                x, y := cardStrengths[a.Cards[i]], cardStrengths[b.Cards[i]]
+                if x &gt; y </span><span class="cov8" title="1">{
+                        return 1
+                }</span>
+                <span class="cov8" title="1">if x &lt; y </span><span class="cov8" title="1">{
+                        return -1
+                }</span>
+        }
+        <span class="cov0" title="0">return 0</span>
+}
+
+// Compare returns the result of comparing the given hands.
+func Compare(a, b *Hand) int <span class="cov8" title="1">{
+        return CompareWithStrength(a, b, (*Hand).Strength, cardStrengths)
+}</span>
+
+// CompareWithJoker returns the result of comparing the given hands.
+func CompareWithJoker(a, b *Hand) int <span class="cov8" title="1">{
+        return CompareWithStrength(a, b, (*Hand).StrengthWithJoker, cardStrengthsWithJoker)
+}</span>
+
+func TotalWinningsWithCompareFunc(input []string, compareFunc func(a, b *Hand) int) int <span class="cov8" title="1">{
+        hands := []*Hand{}
+        for _, line := range input </span><span class="cov8" title="1">{
+                tokens := strings.Split(line, " ")
+                hands = append(hands, NewHand([]rune(tokens[0]), strconv.MustAtoi(tokens[1])))
+        }</span>
+        <span class="cov8" title="1">slices.SortFunc(hands, compareFunc)
+        winnings := 0
+        for i, hand := range hands </span><span class="cov8" title="1">{
+                winnings += hand.Bet * (i + 1)
+        }</span>
+        <span class="cov8" title="1">return winnings</span>
+}
+
+// TotalWinnings returns the total winnings for the given input.
+func TotalWinnings(input []string) int <span class="cov8" title="1">{
+        return TotalWinningsWithCompareFunc(input, Compare)
+}</span>
+
+// TotalWinningsWithJoker returns the total winnings for the given input.
+func TotalWinningsWithJoker(input []string) int <span class="cov8" title="1">{
+        return TotalWinningsWithCompareFunc(input, CompareWithJoker)
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package day08
+
+// Node represents a node in a map.
+type Node struct {
+        Label string
+        Left  string
+        Right string
+}
+
+// NewNode creates a new node.
+func NewNode(input string) *Node <span class="cov8" title="1">{
+        return &amp;Node{
+                Label: input[0:3],
+                Left:  input[7:10],
+                Right: input[12:15],
+        }
+}</span>
+
+// Map represents a map of nodes.
+type Map struct {
+        Nodes map[string]*Node
+}
+
+// NewMap creates a new map.
+func NewMap() *Map <span class="cov8" title="1">{
+        return &amp;Map{
+                Nodes: make(map[string]*Node),
+        }
+}</span>
+
+// AddNode adds a node to the map.
+func (m *Map) AddNode(input string) <span class="cov8" title="1">{
+        node := NewNode(input)
+        m.Nodes[node.Label] = node
+}</span>
+
+// NumStepsToPredicate returns the number of steps required to reach the predicate.
+func (m *Map) NumStepsToPredicate(start string, directions []rune, predicate func(*Node) bool) int <span class="cov8" title="1">{
+        i, result := 0, 0
+        for node := m.Nodes[start]; predicate(node) == false; </span><span class="cov8" title="1">{
+                if directions[i] == 'L' </span><span class="cov8" title="1">{
+                        node = m.Nodes[node.Left]
+                }</span> else<span class="cov8" title="1"> {
+                        node = m.Nodes[node.Right]
+                }</span>
+                <span class="cov8" title="1">result += 1
+                i = (i + 1) % len(directions)</span>
+        }
+        <span class="cov8" title="1">return result</span>
+}
+
+// LCM returns the least common multiple of the given numbers.
+func LCM(numbers []int) int <span class="cov8" title="1">{
+        result := numbers[0]
+        for _, number := range numbers[1:] </span><span class="cov8" title="1">{
+                result = result * number / GCD(result, number)
+        }</span>
+        <span class="cov8" title="1">return result</span>
+}
+
+// GCD returns the greatest common divisor of the given numbers.
+func GCD(a, b int) int <span class="cov8" title="1">{
+        if b == 0 </span><span class="cov8" title="1">{
+                return a
+        }</span>
+        <span class="cov8" title="1">return GCD(b, a%b)</span>
+}
+
+// NumStepsToDestination returns the number of steps required to reach the destination.
+func NumStepsToDestination(input []string) int <span class="cov8" title="1">{
+        directions := []rune(input[0])
+
+        m := NewMap()
+        for _, line := range input[2:] </span><span class="cov8" title="1">{
+                m.AddNode(line)
+        }</span>
+
+        <span class="cov8" title="1">return m.NumStepsToPredicate("AAA", directions, func(n *Node) bool </span><span class="cov8" title="1">{
+                return n.Label == "ZZZ"
+        }</span>)
+}
+
+// NumStepsToDestinationForGhost returns the number of steps required to reach
+// the destination for the ghost.
+func NumStepsToDestinationForGhost(input []string) int <span class="cov8" title="1">{
+        directions := []rune(input[0])
+
+        m := NewMap()
+        for _, line := range input[2:] </span><span class="cov8" title="1">{
+                m.AddNode(line)
+        }</span>
+
+        <span class="cov8" title="1">var numStepsList []int
+        for _, node := range m.Nodes </span><span class="cov8" title="1">{
+                if node.Label[2:] == "A" </span><span class="cov8" title="1">{
+                        n := m.NumStepsToPredicate(node.Label, directions, func(n *Node) bool </span><span class="cov8" title="1">{
+                                return n.Label[2:] == "Z"
+                        }</span>)
+                        <span class="cov8" title="1">numStepsList = append(numStepsList, n)</span>
+                }
+        }
+        <span class="cov8" title="1">return LCM(numStepsList)</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package day09
+
+import (
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// ExtrapolateHistory returns the next value in the history.
+func ExtrapolateHistory(history string) (int, int) <span class="cov8" title="1">{
+        fields := strings.Fields(history)
+        histories := make([][]int, 0)
+        histories = append(histories, make([]int, len(fields)))
+        j := 0
+        for i, field := range fields </span><span class="cov8" title="1">{
+                histories[j][i] = strconv.MustAtoi(field)
+        }</span>
+        <span class="cov8" title="1">for </span><span class="cov8" title="1">{
+                histories = append(histories, make([]int, len(histories[j])-1))
+                k := j + 1
+                for i := 0; i &lt; len(histories[j])-1; i++ </span><span class="cov8" title="1">{
+                        diff := histories[j][i+1] - histories[j][i]
+                        histories[k][i] = diff
+                }</span>
+
+                <span class="cov8" title="1">allZeros := true
+                for _, v := range histories[k][:len(histories[k])-1] </span><span class="cov8" title="1">{
+                        if v != 0 </span><span class="cov8" title="1">{
+                                allZeros = false
+                                break</span>
+                        }
+                }
+                <span class="cov8" title="1">if allZeros </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">j = k</span>
+        }
+
+        <span class="cov8" title="1">left, right := 0, 0
+        for j &gt;= 0 </span><span class="cov8" title="1">{
+                left = histories[j][0] - left
+                right = histories[j][len(histories[j])-1] + right
+                j--
+        }</span>
+
+        <span class="cov8" title="1">return left, right</span>
+}
+
+// SumOfExtrapolatedValues returns the sum of extrapolated values.
+func SumOfExtrapolatedValues(input []string) (int, int) <span class="cov8" title="1">{
+        sumLeft, sumRight := 0, 0
+        for _, history := range input </span><span class="cov8" title="1">{
+                left, right := ExtrapolateHistory(history)
+                sumLeft += left
+                sumRight += right
+        }</span>
+        <span class="cov8" title="1">return sumLeft, sumRight</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package day10
+
+import "github.com/kprav33n/aoc23/geometry"
+
+// Pipe represents a pipe.
+type Pipe struct {
+        From geometry.Point
+        To   geometry.Point
+        Char string
+}
+
+var pipeMapping = map[rune]Pipe{
+        '|': {geometry.Point{X: 0, Y: -1}, geometry.Point{X: 0, Y: 1}, "|"},
+        '-': {geometry.Point{X: -1, Y: 0}, geometry.Point{X: 1, Y: 0}, "-"},
+        'L': {geometry.Point{X: 0, Y: -1}, geometry.Point{X: 1, Y: 0}, "L"},
+        'J': {geometry.Point{X: 0, Y: -1}, geometry.Point{X: -1, Y: 0}, "J"},
+        '7': {geometry.Point{X: -1, Y: 0}, geometry.Point{X: 0, Y: 1}, "7"},
+        'F': {geometry.Point{X: 0, Y: 1}, geometry.Point{X: 1, Y: 0}, "F"},
+        '.': {geometry.Point{X: 0, Y: 0}, geometry.Point{X: 0, Y: 0}, "."},
+        'S': {geometry.Point{X: 0, Y: 0}, geometry.Point{X: 0, Y: 0}, "S"},
+}
+
+// NewPipe returns a new pipe.
+func NewPipe(r rune) Pipe <span class="cov8" title="1">{
+        return pipeMapping[r]
+}</span>
+
+// Sketch represents a sketch.
+type Sketch struct {
+        Start geometry.Point
+        Pipes [][]Pipe
+}
+
+// NewSketch returns a new sketch.
+func NewSketch(input []string) Sketch <span class="cov8" title="1">{
+        sketch := Sketch{}
+        var start geometry.Point
+        for _, line := range input </span><span class="cov8" title="1">{
+                var row []Pipe
+                for _, r := range line </span><span class="cov8" title="1">{
+                        if r == 'S' </span><span class="cov8" title="1">{
+                                start = geometry.Point{X: len(row), Y: len(sketch.Pipes)}
+                        }</span>
+                        <span class="cov8" title="1">row = append(row, NewPipe(r))</span>
+                }
+                <span class="cov8" title="1">sketch.Pipes = append(sketch.Pipes, row)</span>
+        }
+        <span class="cov8" title="1">sketch.Start = start
+        return sketch</span>
+}
+
+// StartPipe returns the pipe at start.
+func PipeForDiff(x, y geometry.Point) Pipe <span class="cov8" title="1">{
+        for _, pipe := range pipeMapping </span><span class="cov8" title="1">{
+                if (pipe.From == x &amp;&amp; pipe.To == y) || (pipe.From == y &amp;&amp; pipe.To == x) </span><span class="cov8" title="1">{
+                        return pipe
+                }</span>
+        }
+        <span class="cov0" title="0">return pipeMapping['.']</span>
+}
+
+// ConnectedToStart returns the pipes that are connected to start.
+func (sketch *Sketch) ConnectedToStart() ([]geometry.Point, []geometry.Point) <span class="cov8" title="1">{
+        candidates := []geometry.Point{}
+        diffs := []geometry.Point{}
+        minX, minY := 0, 0
+        maxX, maxY := len(sketch.Pipes[0]), len(sketch.Pipes)
+        offsets := []geometry.Point{
+                {X: -1, Y: 0},
+                {X: 1, Y: 0},
+                {X: 0, Y: -1},
+                {X: 0, Y: 1},
+        }
+        for _, offset := range offsets </span><span class="cov8" title="1">{
+                p := sketch.Start.Add(offset)
+                if p.X &lt; minX || p.X &gt;= maxX || p.Y &lt; minY || p.Y &gt;= maxY </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">diff := sketch.Start.Subtract(p)
+                pipe := sketch.Pipes[p.Y][p.X]
+                if pipe.From == diff || pipe.To == diff </span><span class="cov8" title="1">{
+                        candidates = append(candidates, p)
+                        diffs = append(diffs, diff)
+                }</span>
+        }
+
+        <span class="cov8" title="1">startPipe := PipeForDiff(candidates[0].Subtract(sketch.Start), candidates[1].Subtract(sketch.Start))
+        sketch.Pipes[sketch.Start.Y][sketch.Start.X] = startPipe
+
+        return candidates, diffs</span>
+}
+
+// BackToStart returns the number of steps back to start.
+func (sketch *Sketch) BackToStart(p geometry.Point, diff geometry.Point, acc int) int <span class="cov8" title="1">{
+        if p == sketch.Start </span><span class="cov8" title="1">{
+                return acc
+        }</span>
+        <span class="cov8" title="1">pipe := sketch.Pipes[p.Y][p.X]
+        var next geometry.Point
+        if diff == pipe.From </span><span class="cov8" title="1">{
+                next = p.Add(pipe.To)
+        }</span> else<span class="cov8" title="1"> {
+                next = p.Add(pipe.From)
+        }</span>
+        <span class="cov8" title="1">return sketch.BackToStart(next, p.Subtract(next), acc+1)</span>
+}
+
+// PathToStart returns the path back to start.
+func (sketch *Sketch) PathToStart(p geometry.Point, diff geometry.Point, acc []geometry.Point) []geometry.Point <span class="cov8" title="1">{
+        if p == sketch.Start </span><span class="cov8" title="1">{
+                return acc
+        }</span>
+        <span class="cov8" title="1">pipe := sketch.Pipes[p.Y][p.X]
+        var next geometry.Point
+        if diff == pipe.From </span><span class="cov8" title="1">{
+                next = p.Add(pipe.To)
+        }</span> else<span class="cov8" title="1"> {
+                next = p.Add(pipe.From)
+        }</span>
+        <span class="cov8" title="1">return sketch.PathToStart(next, p.Subtract(next), append(acc, next))</span>
+}
+
+// StepsToFarthestPoint returns the number of steps to the farthest point.
+func StepsToFarthestPoint(input []string) int <span class="cov8" title="1">{
+        sketch := NewSketch(input)
+        neighbors, diffs := sketch.ConnectedToStart()
+        n := sketch.BackToStart(neighbors[0], diffs[0], 1)
+        return n / 2
+}</span>
+
+// NumEnclosedTiles returns the number of enclosed tiles.
+func NumEnclosedTiles(input []string) int <span class="cov8" title="1">{
+        sketch := NewSketch(input)
+        neighbors, diffs := sketch.ConnectedToStart()
+        acc := []geometry.Point{neighbors[0]}
+        path := sketch.PathToStart(neighbors[0], diffs[0], acc)
+        pathMap := make(map[geometry.Point]struct{})
+        for _, p := range path </span><span class="cov8" title="1">{
+                pathMap[p] = struct{}{}
+        }</span>
+
+        <span class="cov8" title="1">enclosed := 0
+        isInside := false
+        for y, row := range sketch.Pipes </span><span class="cov8" title="1">{
+                for x, pipe := range row </span><span class="cov8" title="1">{
+                        if _, ok := pathMap[geometry.Point{X: x, Y: y}]; ok </span><span class="cov8" title="1">{
+                                if pipe.From.Y == -1 || pipe.To.Y == -1 </span><span class="cov8" title="1">{
+                                        isInside = !isInside
+                                }</span>
+                        } else<span class="cov8" title="1"> if isInside </span><span class="cov8" title="1">{
+                                enclosed++
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">return enclosed</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package day11
+
+import "github.com/kprav33n/aoc23/geometry"
+
+// SumOfShortestPaths returns the sum of the shortest paths.
+func SumOfShortestPaths(input []string, expansionFactor int) int <span class="cov8" title="1">{
+        galaxies := []geometry.Point{}
+        numRows := len(input)
+        numCols := len(input[0])
+        rowsWithGalaxies := make([]bool, numRows)
+        colsWithGalaxies := make([]bool, numCols)
+        for y, line := range input </span><span class="cov8" title="1">{
+                for x, r := range line </span><span class="cov8" title="1">{
+                        if r == '#' </span><span class="cov8" title="1">{
+                                galaxies = append(galaxies, geometry.Point{X: x, Y: y})
+                                rowsWithGalaxies[y] = true
+                                colsWithGalaxies[x] = true
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">rowOffsets := make([]int, numRows)
+        for i := 0; i &lt; numRows-1; i++ </span><span class="cov8" title="1">{
+                if !rowsWithGalaxies[i] </span><span class="cov8" title="1">{
+                        rowOffsets[i+1] = rowOffsets[i] + expansionFactor - 1
+                }</span> else<span class="cov8" title="1"> {
+                        rowOffsets[i+1] = rowOffsets[i]
+                }</span>
+        }
+
+        <span class="cov8" title="1">colOffsets := make([]int, numCols)
+        for i := 0; i &lt; numCols-1; i++ </span><span class="cov8" title="1">{
+                if !colsWithGalaxies[i] </span><span class="cov8" title="1">{
+                        colOffsets[i+1] = colOffsets[i] + expansionFactor - 1
+                }</span> else<span class="cov8" title="1"> {
+                        colOffsets[i+1] = colOffsets[i]
+                }</span>
+        }
+
+        <span class="cov8" title="1">sum := 0
+        for i := 0; i &lt; len(galaxies); i++ </span><span class="cov8" title="1">{
+                for j := i + 1; j &lt; len(galaxies); j++ </span><span class="cov8" title="1">{
+                        p1 := galaxies[i].Add(geometry.Point{
+                                X: colOffsets[galaxies[i].X],
+                                Y: rowOffsets[galaxies[i].Y],
+                        })
+                        p2 := galaxies[j].Add(geometry.Point{
+                                X: colOffsets[galaxies[j].X],
+                                Y: rowOffsets[galaxies[j].Y],
+                        })
+                        sum += p1.ManhattanDistance(p2)
+                }</span>
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package day12
+
+import (
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// SumOfArrangements returns the sum of the number of arrangements of the given
+// input.
+func SumOfArrangements(input []string) int <span class="cov8" title="1">{
+        sum := 0
+        for _, line := range input </span><span class="cov8" title="1">{
+                sum += NumArrangementsScaled(line, 1)
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+// SumOfArrangementsX5 returns the sum of the number of arrangements of the
+// given input scaled by 5.
+func SumOfArrangementsX5(input []string) int <span class="cov8" title="1">{
+        sum := 0
+        for _, line := range input </span><span class="cov8" title="1">{
+                sum += NumArrangementsScaled(line, 5)
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+// NumArrangementsScaled returns the number of arrangements of the given input
+// scaled by the given factor.
+func NumArrangementsScaled(input string, factor int) int <span class="cov8" title="1">{
+        tokens := strings.Split(input, " ")
+        repeater := make([]string, factor)
+        for i := range repeater </span><span class="cov8" title="1">{
+                repeater[i] = tokens[0]
+        }</span>
+        <span class="cov8" title="1">condition := []rune(strings.Join(repeater, "?"))
+
+        for i := range repeater </span><span class="cov8" title="1">{
+                repeater[i] = tokens[1]
+        }</span>
+        <span class="cov8" title="1">criteria := make([]int, 0)
+        for _, field := range strings.Split(strings.Join(repeater, ","), ",") </span><span class="cov8" title="1">{
+                criteria = append(criteria, strconv.MustAtoi(field))
+        }</span>
+
+        <span class="cov8" title="1">return newCache().numArrangements(condition, criteria, 0, 0, 0)</span>
+}
+
+// cache represents a cache of triplets.
+type cache struct {
+        data map[triplet]int
+}
+
+// newCache returns a new cache.
+func newCache() *cache <span class="cov8" title="1">{
+        return &amp;cache{make(map[triplet]int)}
+}</span>
+
+// get returns the value for the given triplet.
+func (c *cache) get(x, y, z int) (int, bool) <span class="cov8" title="1">{
+        result, ok := c.data[triplet{x, y, z}]
+        return result, ok
+}</span>
+
+// set sets the value for the given triplet.
+func (c *cache) set(x, y, z, value int) <span class="cov8" title="1">{
+        c.data[triplet{x, y, z}] = value
+}</span>
+
+// numArrangements returns the number of arrangements of the given condition
+// that satisfy the given criteria.
+// Idea courtesy: https://www.youtube.com/watch?v=xTGkP2GNmbQ
+func (c *cache) numArrangements(condition []rune, criteria []int,
+        conditionOffset, criteriaOffset, groupLen int) int <span class="cov8" title="1">{
+        if value, ok := c.get(conditionOffset, criteriaOffset, groupLen); ok </span><span class="cov8" title="1">{
+                return value
+        }</span>
+
+        <span class="cov8" title="1">if conditionOffset == len(condition) </span><span class="cov8" title="1">{
+                switch </span>{
+                case criteriaOffset == len(criteria) &amp;&amp; groupLen == 0:<span class="cov8" title="1">
+                        return 1</span>
+                case criteriaOffset == len(criteria)-1 &amp;&amp; criteria[criteriaOffset] == groupLen:<span class="cov8" title="1">
+                        return 1</span>
+                default:<span class="cov8" title="1">
+                        return 0</span>
+                }
+        }
+
+        <span class="cov8" title="1">result := 0
+        for _, ch := range []rune{'.', '#'} </span><span class="cov8" title="1">{
+                if condition[conditionOffset] != '?' &amp;&amp; condition[conditionOffset] != ch </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">switch </span>{
+                case ch == '.' &amp;&amp; groupLen == 0:<span class="cov8" title="1">
+                        result += c.numArrangements(condition, criteria, conditionOffset+1, criteriaOffset, 0)</span>
+                case ch == '.' &amp;&amp; groupLen &gt; 0 &amp;&amp; criteriaOffset &lt; len(criteria) &amp;&amp; criteria[criteriaOffset] == groupLen:<span class="cov8" title="1">
+                        result += c.numArrangements(condition, criteria, conditionOffset+1, criteriaOffset+1, 0)</span>
+                case ch == '#':<span class="cov8" title="1">
+                        result += c.numArrangements(condition, criteria, conditionOffset+1, criteriaOffset, groupLen+1)</span>
+                }
+        }
+
+        <span class="cov8" title="1">c.set(conditionOffset, criteriaOffset, groupLen, result)
+        return result</span>
+}
+
+// triplet represents a triplet of integers.
+type triplet struct {
+        x, y, z int
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package day13
+
+// Pattern represents a pattern of ash and rocks.
+type Pattern struct {
+        Values [][]rune
+}
+
+// NewPattern creates a new pattern from a string.
+func NewPattern(input []string) *Pattern <span class="cov8" title="1">{
+        p := &amp;Pattern{}
+        for _, line := range input </span><span class="cov8" title="1">{
+                p.Values = append(p.Values, []rune(line))
+        }</span>
+        <span class="cov8" title="1">return p</span>
+}
+
+// ReflectionLine returns the row-wise or column-wise reflection line with the
+// given tolerance.
+func (p *Pattern) ReflectionLine(tolerance int) (int, int) <span class="cov8" title="1">{
+        numRows := len(p.Values)
+        numCols := len(p.Values[0])
+
+        for i := 1; i &lt; numRows; i++ </span><span class="cov8" title="1">{
+                mismatches := 0
+                for j := 0; j &lt; i; j++ </span><span class="cov8" title="1">{
+                        if i+j &gt;= numRows || i-j-1 &lt; 0 </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+
+                        <span class="cov8" title="1">for k := 0; k &lt; numCols; k++ </span><span class="cov8" title="1">{
+                                if p.Values[i+j][k] != p.Values[i-j-1][k] </span><span class="cov8" title="1">{
+                                        mismatches++
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">if mismatches == tolerance </span><span class="cov8" title="1">{
+                        return i, 0
+                }</span>
+        }
+
+        <span class="cov8" title="1">for i := 1; i &lt; numCols; i++ </span><span class="cov8" title="1">{
+                mismatches := 0
+                for j := 0; j &lt; i; j++ </span><span class="cov8" title="1">{
+                        if i+j &gt;= numCols || i-j-1 &lt; 0 </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+
+                        <span class="cov8" title="1">for k := 0; k &lt; numRows; k++ </span><span class="cov8" title="1">{
+                                if p.Values[k][i+j] != p.Values[k][i-j-1] </span><span class="cov8" title="1">{
+                                        mismatches++
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">if mismatches == tolerance </span><span class="cov8" title="1">{
+                        return 0, i
+                }</span>
+        }
+
+        <span class="cov0" title="0">return 0, 0</span>
+}
+
+func summaryNumber(input []string, tolerance int) int <span class="cov8" title="1">{
+        markers := []int{-1}
+        for i, line := range input </span><span class="cov8" title="1">{
+                if line == "" </span><span class="cov8" title="1">{
+                        markers = append(markers, i)
+                }</span>
+        }
+        <span class="cov8" title="1">markers = append(markers, len(input))
+
+        result := 0
+        for i := 0; i &lt; len(markers)-1; i++ </span><span class="cov8" title="1">{
+                pattern := NewPattern(input[markers[i]+1 : markers[i+1]])
+                row, col := pattern.ReflectionLine(tolerance)
+                result += 100 * row
+                result += col
+        }</span>
+        <span class="cov8" title="1">return result</span>
+}
+
+// SummaryNumber returns the number after summarizing the notes.
+func SummaryNumber(input []string) int <span class="cov8" title="1">{
+        return summaryNumber(input, 0)
+}</span>
+
+// SummaryNumberWithSmudges returns the number after summarizing the notes.
+func SummaryNumberWithSmudges(input []string) int <span class="cov8" title="1">{
+        return summaryNumber(input, 1)
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package day14
+
+// TotalLoad returns the total load on the north support beams.
+func TotalLoad(input []string) int <span class="cov8" title="1">{
+        m := NewMap(input)
+        m.TiltToNorth()
+        return m.TotalLoad()
+}</span>
+
+// Map reperesents the map of the rocks and empty spaces.
+type Map struct {
+        NumRows int
+        NumCols int
+        Cells   [][]rune
+}
+
+// NewMap returns a new map from the input.
+func NewMap(input []string) *Map <span class="cov8" title="1">{
+        m := &amp;Map{
+                NumRows: len(input),
+                NumCols: len(input[0]),
+                Cells:   make([][]rune, len(input)),
+        }
+        for i, row := range input </span><span class="cov8" title="1">{
+                m.Cells[i] = make([]rune, len(row))
+                for j, ch := range row </span><span class="cov8" title="1">{
+                        m.Cells[i][j] = ch
+                }</span>
+        }
+        <span class="cov8" title="1">return m</span>
+}
+
+// TiltToNorth tilts the map to the north.
+func (m *Map) TiltToNorth() <span class="cov8" title="1">{
+        for c := 0; c &lt; m.NumRows; c++ </span><span class="cov8" title="1">{
+                for i := 0; i &lt; m.NumRows-1; i++ </span><span class="cov8" title="1">{
+                        for j := 0; j &lt; m.NumCols; j++ </span><span class="cov8" title="1">{
+                                if m.Cells[i][j] == '.' &amp;&amp; m.Cells[i+1][j] == 'O' </span><span class="cov8" title="1">{
+                                        m.Cells[i][j] = m.Cells[i+1][j]
+                                        m.Cells[i+1][j] = '.'
+                                }</span>
+                        }
+                }
+        }
+}
+
+// TotalLoad returns the total load on the north support beams.
+func (m *Map) TotalLoad() int <span class="cov8" title="1">{
+        result := 0
+        for i := 0; i &lt; m.NumRows; i++ </span><span class="cov8" title="1">{
+                load := m.NumRows - i
+                for j := 0; j &lt; m.NumCols; j++ </span><span class="cov8" title="1">{
+                        if m.Cells[i][j] == 'O' </span><span class="cov8" title="1">{
+                                result += load
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return result</span>
+}
+
+// String returns the string representation of the map.
+func (m *Map) String() string <span class="cov0" title="0">{
+        var s string
+        for _, row := range m.Cells </span><span class="cov0" title="0">{
+                s += string(row) + "\n"
+        }</span>
+        <span class="cov0" title="0">return s</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package day15
+
+import (
+        "regexp"
+        "strings"
+
+        "github.com/kprav33n/aoc23/strconv"
+)
+
+// SumOfStepHashes returns the sum of the hashes of the steps.
+func SumOfStepHashes(input []string) int <span class="cov8" title="1">{
+        result := 0
+        for _, s := range strings.Split(input[0], ",") </span><span class="cov8" title="1">{
+                result += Step([]rune(s)).Hash()
+        }</span>
+        <span class="cov8" title="1">return result</span>
+}
+
+// FocusingPower returns the focusing power of the lens configuration.
+func FocusingPower(input []string) int <span class="cov8" title="1">{
+        numBoxes := 256
+        boxes := make([]*Box, numBoxes)
+        for i := 0; i &lt; numBoxes; i++ </span><span class="cov8" title="1">{
+                boxes[i] = NewBox(i)
+        }</span>
+
+        <span class="cov8" title="1">steps := strings.Split(input[0], ",")
+        for _, step := range steps </span><span class="cov8" title="1">{
+                reg := regexp.MustCompile(`([a-z]+)([=-])(\d*)`)
+                matches := reg.FindStringSubmatch(step)
+                hash := Step([]rune(matches[1])).Hash()
+                box := boxes[hash]
+
+                if matches[2] == "=" </span><span class="cov8" title="1">{
+                        box.Add(matches[1], strconv.MustAtoi(matches[3]))
+                }</span> else<span class="cov8" title="1"> {
+                        box.Remove(matches[1])
+                }</span>
+        }
+
+        <span class="cov8" title="1">result := 0
+        for _, box := range boxes </span><span class="cov8" title="1">{
+                result += box.FocusingPower()
+        }</span>
+        <span class="cov8" title="1">return result</span>
+}
+
+// Step represents a step in the input.
+type Step []rune
+
+// Hash returns a hash of the step.
+func (s Step) Hash() int <span class="cov8" title="1">{
+        result := 0
+        for _, r := range s </span><span class="cov8" title="1">{
+                result += int(r)
+                result *= 17
+                result %= 256
+        }</span>
+
+        <span class="cov8" title="1">return result</span>
+}
+
+// Box represents a box.
+type Box struct {
+        id           int
+        slots        []int
+        labelToSlots map[string]int
+}
+
+// NewBox returns a new box.
+func NewBox(id int) *Box <span class="cov8" title="1">{
+        return &amp;Box{id: id, labelToSlots: make(map[string]int)}
+}</span>
+
+// Remove removes the lens with the label from the box.
+func (b *Box) Remove(label string) <span class="cov8" title="1">{
+        slot, ok := b.labelToSlots[label]
+        if !ok </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">b.slots[slot] = 0
+        delete(b.labelToSlots, label)</span>
+}
+
+// Add adds the lens with the label to the box.
+func (b *Box) Add(label string, focalLength int) <span class="cov8" title="1">{
+        slot, ok := b.labelToSlots[label]
+        if ok </span><span class="cov8" title="1">{
+                b.slots[slot] = focalLength
+                return
+        }</span>
+        <span class="cov8" title="1">b.slots = append(b.slots, focalLength)
+        b.labelToSlots[label] = len(b.slots) - 1</span>
+}
+
+// FocusingPower returns the focusing power of the box.
+func (b *Box) FocusingPower() int <span class="cov8" title="1">{
+        result := 0
+        slotNum := 1
+        boxNum := b.id + 1
+        for _, slot := range b.slots </span><span class="cov8" title="1">{
+                if slot == 0 </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">result += boxNum * slotNum * slot
+                slotNum++</span>
+        }
+        <span class="cov8" title="1">return result</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package day16
+
+import (
+        "github.com/kprav33n/aoc23/geometry"
+)
+
+// NumEnergizedTiles returns the number of energized tiles.
+func NumEnergizedTiles(input []string) int <span class="cov8" title="1">{
+        c := NewContraption(input)
+        return c.NumEnergizedTiles(Beam{
+                Position:  geometry.Point{X: 0, Y: 0},
+                Direction: Right,
+        })
+}</span>
+
+// MaxEnergizedTiles returns the maximum number of energized tiles.
+func MaxEnergizedTiles(input []string) int <span class="cov8" title="1">{
+        c := NewContraption(input)
+        return c.MaxEnergizedTiles()
+}</span>
+
+// Directions for moving around the contraption.
+var (
+        Right = geometry.Point{X: 1, Y: 0}
+        Left  = geometry.Point{X: -1, Y: 0}
+        Up    = geometry.Point{X: 0, Y: -1}
+        Down  = geometry.Point{X: 0, Y: 1}
+)
+
+// Beam represents a beam of light traveling through the contraption.
+type Beam struct {
+        Position  geometry.Point
+        Direction geometry.Point
+}
+
+// Contraption represents a contraption that can be energized.
+type Contraption struct {
+        NumRows int
+        NumCols int
+        Grids   [][]rune
+}
+
+// NewContraption returns a new contraption.
+func NewContraption(input []string) *Contraption <span class="cov8" title="1">{
+        c := &amp;Contraption{
+                NumRows: len(input),
+                NumCols: len(input[0]),
+                Grids:   make([][]rune, len(input)),
+        }
+        for i, row := range input </span><span class="cov8" title="1">{
+                c.Grids[i] = make([]rune, len(row))
+                for j, r := range row </span><span class="cov8" title="1">{
+                        c.Grids[i][j] = r
+                }</span>
+        }
+        <span class="cov8" title="1">return c</span>
+}
+
+// NextBeams returns the next beams for the given beam.
+func (c *Contraption) NextBeams(b Beam) []Beam <span class="cov8" title="1">{
+        var result []Beam
+        var directions []geometry.Point
+
+        switch c.Grids[b.Position.Y][b.Position.X] </span>{
+        case '.':<span class="cov8" title="1">
+                directions = append(directions, b.Direction)</span>
+
+        case '/':<span class="cov8" title="1">
+                reflections := map[geometry.Point]geometry.Point{
+                        Right: Up,
+                        Left:  Down,
+                        Up:    Right,
+                        Down:  Left,
+                }
+                directions = append(directions, reflections[b.Direction])</span>
+
+        case '\\':<span class="cov8" title="1">
+                reflections := map[geometry.Point]geometry.Point{
+                        Right: Down,
+                        Left:  Up,
+                        Up:    Left,
+                        Down:  Right,
+                }
+                directions = append(directions, reflections[b.Direction])</span>
+
+        case '|':<span class="cov8" title="1">
+                splits := map[geometry.Point][]geometry.Point{
+                        Right: {Up, Down},
+                        Left:  {Up, Down},
+                        Up:    {Up},
+                        Down:  {Down},
+                }
+                directions = splits[b.Direction]</span>
+
+        case '-':<span class="cov8" title="1">
+                splits := map[geometry.Point][]geometry.Point{
+                        Right: {Right},
+                        Left:  {Left},
+                        Up:    {Left, Right},
+                        Down:  {Left, Right},
+                }
+                directions = splits[b.Direction]</span>
+        }
+
+        <span class="cov8" title="1">for _, direction := range directions </span><span class="cov8" title="1">{
+                position := b.Position.Add(direction)
+                if position.X &lt; 0 || position.X &gt;= c.NumCols ||
+                        position.Y &lt; 0 || position.Y &gt;= c.NumRows </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">result = append(result, Beam{
+                        Position:  position,
+                        Direction: direction,
+                })</span>
+        }
+
+        <span class="cov8" title="1">return result</span>
+}
+
+// NumEnergizedTiles returns the number of energized tiles in the contraption.
+func (c *Contraption) NumEnergizedTiles(start Beam) int <span class="cov8" title="1">{
+        energizedTiles := make(map[geometry.Point]bool)
+        seenBeams := make(map[Beam]bool)
+        beams := []Beam{start}
+
+        for len(beams) &gt; 0 </span><span class="cov8" title="1">{
+                var nextBeams []Beam
+                for _, beam := range beams </span><span class="cov8" title="1">{
+                        energizedTiles[beam.Position] = true
+                        for _, nextBeam := range c.NextBeams(beam) </span><span class="cov8" title="1">{
+                                if !seenBeams[nextBeam] </span><span class="cov8" title="1">{
+                                        nextBeams = append(nextBeams, nextBeam)
+                                        seenBeams[nextBeam] = true
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">beams = nextBeams</span>
+        }
+
+        <span class="cov8" title="1">return len(energizedTiles)</span>
+}
+
+// MaxEnergizedTiles returns the maximum number of energized tiles in the contraption.
+func (c *Contraption) MaxEnergizedTiles() int <span class="cov8" title="1">{
+        result := 0
+        attemptStart := func(start Beam) </span><span class="cov8" title="1">{
+                n := c.NumEnergizedTiles(start)
+                if n &gt; result </span><span class="cov8" title="1">{
+                        result = n
+                }</span>
+        }
+
+        <span class="cov8" title="1">for i := 0; i &lt; c.NumRows; i++ </span><span class="cov8" title="1">{
+                attemptStart(Beam{
+                        Position:  geometry.Point{X: 0, Y: i},
+                        Direction: Right,
+                })
+                attemptStart(Beam{
+                        Position:  geometry.Point{X: c.NumCols - 1, Y: i},
+                        Direction: Left,
+                })
+        }</span>
+
+        <span class="cov8" title="1">for i := 0; i &lt; c.NumCols; i++ </span><span class="cov8" title="1">{
+                attemptStart(Beam{
+                        Position:  geometry.Point{X: i, Y: 0},
+                        Direction: Down,
+                })
+                attemptStart(Beam{
+                        Position:  geometry.Point{X: i, Y: c.NumRows - 1},
+                        Direction: Up,
+                })
+        }</span>
+
+        <span class="cov8" title="1">return result</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package geometry
+
+// Point represents a point.
+type Point struct {
+        X int
+        Y int
+}
+
+// Add returns the sum of two points.
+func (p *Point) Add(q Point) Point <span class="cov8" title="1">{
+        return Point{p.X + q.X, p.Y + q.Y}
+}</span>
+
+// Subtract returns the difference of two points.
+func (p *Point) Subtract(q Point) Point <span class="cov8" title="1">{
+        return Point{p.X - q.X, p.Y - q.Y}
+}</span>
+
+// ManhattanDistance returns the Manhattan distance between two points.
+func (p *Point) ManhattanDistance(q Point) int <span class="cov8" title="1">{
+        return abs(p.X-q.X) + abs(p.Y-q.Y)
+}</span>
+
+// abs returns the absolute value of an integer.
+func abs(x int) int <span class="cov8" title="1">{
+        if x &lt; 0 </span><span class="cov8" title="1">{
+                return -x
+        }</span>
+        <span class="cov8" title="1">return x</span>
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package io
+
+import (
+        "bufio"
+        "fmt"
+        "os"
+)
+
+// ReadLines reads a whole file and returns the content as a slice of strings.
+func ReadLines(path string) []string <span class="cov8" title="1">{
+        file, err := os.Open(path)
+        if err != nil </span><span class="cov8" title="1">{
+                panic(fmt.Errorf("error opening file: %v", err))</span>
+        }
+        <span class="cov8" title="1">defer file.Close()
+
+        var lines []string
+        scanner := bufio.NewScanner(file)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                lines = append(lines, scanner.Text())
+        }</span>
+
+        <span class="cov8" title="1">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
+                panic(fmt.Errorf("error reading file: %v", err))</span>
+        }
+
+        <span class="cov8" title="1">return lines</span>
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package strconv
+
+import (
+        "fmt"
+        "strconv"
+)
+
+// MustAtoi converts the given string to an int or panics.
+func MustAtoi(input string) int <span class="cov8" title="1">{
+        n, err := strconv.Atoi(input)
+        if err != nil </span><span class="cov8" title="1">{
+                panic(fmt.Sprintf("could not convert %s to int", input))</span>
+        }
+        <span class="cov8" title="1">return n</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
